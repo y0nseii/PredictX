@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060e1d">
+  <meta name="description" content="PredictX — Industrial predictive maintenance platform. Predict. Prevent. Protect.">
+  <title>PredictX — Sign In</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23060e1d' stroke='%232563eb' stroke-width='2'/%3E%3Cpath d='M6.5 14.5L9.8 10.2L13 13.2L17.5 7.5' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/welcome.css">
+</head>
+<body>
+  <main class="welcome-shell">
+    <header class="brand-header">
+      <div class="brand-lockup">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 15.5L8.5 10.5L12.5 13.5L19.5 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19.5" cy="6.5" r="1.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Predict<span>X</span></span>
+      </div>
+      <p class="tagline">Predict. Prevent. Protect.</p>
+    </header>
+
+    <section class="login-card" aria-labelledby="entry-heading">
+      <div class="mode-switch" role="group" aria-label="Authentication mode">
+        <button type="button" class="mode-btn" id="tab-login" aria-pressed="true">Login</button>
+        <button type="button" class="mode-btn" id="tab-signup" aria-pressed="false">Sign Up</button>
+      </div>
+
+      <h1 class="card-title" id="entry-heading">Operator Sign In</h1>
+      <p class="card-subtitle" id="entry-subtitle">Enter your operator credentials to access the monitoring dashboard.</p>
+
+      <form id="welcome-form" novalidate>
+        <div class="field hide" id="name-field">
+          <label for="operator-name">Full Name</label>
+          <input id="operator-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Rivera">
+        </div>
+
+        <div class="field">
+          <label for="operator-email">Email</label>
+          <input id="operator-email" name="email" type="email" required autocomplete="email" placeholder="operator@plant.local">
+        </div>
+
+        <div class="field">
+          <label for="operator-password">Password</label>
+          <input id="operator-password" name="password" type="password" required minlength="4" autocomplete="current-password" placeholder="Enter password">
+        </div>
+
+        <p class="form-error hide" id="form-error" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">Login</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <a href="index.html?page=Dashboard" class="btn btn-demo" id="explore-demo-btn">Explore Demo</a>
+
+      <p class="auth-switch" id="auth-switch-row">
+        Need an operator profile?
+        <button type="button" class="switch-link" id="toggle-mode-link">Sign Up</button>
+      </p>
+    </section>
+
+    <p class="prototype-note">
+      Local prototype session using browser storage only (no server-side authentication).
+    </p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const SESSION_KEY =
+        (window.PREDICTX_CONFIG &&
+          window.PREDICTX_CONFIG.STORAGE_KEYS &&
+          window.PREDICTX_CONFIG.STORAGE_KEYS.SESSION) ||
+        "predictx_prototype_session_v1";
+
+      const TARGET_URL = "index.html?page=Dashboard";
+
+      let mode = "login";
+
+      const tabLogin = document.getElementById("tab-login");
+      const tabSignup = document.getElementById("tab-signup");
+      const heading = document.getElementById("entry-heading");
+      const subtitle = document.getElementById("entry-subtitle");
+      const nameField = document.getElementById("name-field");
+      const nameInput = document.getElementById("operator-name");
+      const emailInput = document.getElementById("operator-email");
+      const passwordInput = document.getElementById("operator-password");
+      const submitBtn = document.getElementById("submit-btn");
+      const formError = document.getElementById("form-error");
+      const form = document.getElementById("welcome-form");
+      const demoBtn = document.getElementById("explore-demo-btn");
+      const switchRow = document.getElementById("auth-switch-row");
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const isSignup = mode === "signup";
+        tabLogin.setAttribute("aria-pressed", isSignup ? "false" : "true");
+        tabSignup.setAttribute("aria-pressed", isSignup ? "true" : "false");
+        nameField.classList.toggle("hide", !isSignup);
+        nameInput.required = isSignup;
+        passwordInput.setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+        heading.textContent = isSignup ? "Create Operator Profile" : "Operator Sign In";
+        subtitle.textContent = isSignup
+          ? "Set up a local prototype profile to access the monitoring dashboard."
+          : "Enter your operator credentials to access the monitoring dashboard.";
+        submitBtn.textContent = isSignup ? "Sign Up" : "Login";
+        switchRow.innerHTML = isSignup
+          ? 'Already have a profile? <button type="button" class="switch-link" id="toggle-mode-link">Login</button>'
+          : 'Need an operator profile? <button type="button" class="switch-link" id="toggle-mode-link">Sign Up</button>';
+        formError.classList.add("hide");
+        formError.textContent = "";
+      }
+
+      function savePrototypeSession(sessionObj) {
+        try {
+          window.localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        } catch {
+          // Ignore storage restrictions gracefully.
+        }
+      }
+
+      tabLogin.addEventListener("click", () => setMode("login"));
+      tabSignup.addEventListener("click", () => setMode("signup"));
+
+      switchRow.addEventListener("click", (e) => {
+        if (e.target && e.target.id === "toggle-mode-link") {
+          setMode(mode === "login" ? "signup" : "login");
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formError.classList.add("hide");
+        formError.textContent = "";
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const name = nameInput.value.trim() || email.split("@")[0] || "Operator";
+
+        if (mode === "signup" && !nameInput.value.trim()) {
+          formError.textContent = "Please enter your name.";
+          formError.classList.remove("hide");
+          nameInput.focus();
+          return;
+        }
+        if (!email || !emailInput.checkValidity()) {
+          formError.textContent = "Please enter a valid email address.";
+          formError.classList.remove("hide");
+          emailInput.focus();
+          return;
+        }
+        if (password.length < 4) {
+          formError.textContent = "Password must be at least 4 characters.";
+          formError.classList.remove("hide");
+          passwordInput.focus();
+          return;
+        }
+
+        savePrototypeSession({
+          name,
+          email,
+          isDemo: false,
+        });
+        window.location.href = TARGET_URL;
+      });
+
+      demoBtn.addEventListener("click", () => {
+        savePrototypeSession({
+          name: "Demo Operator",
+          email: "demo@predictx.local",
+          isDemo: true,
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
