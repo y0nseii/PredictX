@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="PredictX — AI-powered predictive maintenance and machine failure prediction platform backed by a Random Forest model trained on the AI4I 2020 dataset.">
+  <title>PredictX — Industrial AI Predictive Maintenance</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23050b16' stroke='%233b82f6' stroke-width='2'/%3E%3Cpath d='M6.5 14.5L9.8 10.2L13 13.2L17.5 7.5' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brand-home" aria-label="PredictX Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M6.5 14.5L9.8 10.2L13 13.2L17.5 7.5" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="7.5" r="1.6" fill="#22d3ee"/>
+          </svg>
+        </span>
+        <span class="brand-text">Predict<span class="brand-accent">X</span></span>
+      </button>
+
+      <div class="header-right">
+        <button type="button" class="api-pill" id="api-status-btn" title="Check FastAPI backend health">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">API: Checking...</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Primary navigation"></nav>
+
+      <div class="header-actions" id="header-actions"></div>
+    </div>
+  </header>
+
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>PredictX</strong>
+        <span class="muted">Industrial AI Predictive Maintenance Prototype</span>
+      </div>
+      <div class="footer-meta muted">
+        <span>Model: Random Forest (AI4I 2020 Simulated Dataset)</span>
+        <span aria-hidden="true">·</span>
+        <span>Browser Storage: localStorage Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal-root" class="modal-root hide" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
